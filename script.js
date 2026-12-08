@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * EL TRAPICHE DE DON MARCOS — LIBRETA INTERACTIVA MÓVIL (PAGE-FLIP 3D) Y QR
+ * EL TRAPICHE DE DON MARCOS — LIBRETA INTERACTIVA MÓVIL CON DESAYUNOS Y QR
  * ============================================================================
  */
 
@@ -45,8 +45,18 @@ logoInput.addEventListener("change", (e) => {
 
 btnEditLogo.addEventListener("click", () => logoInput.click());
 
-// 2. DATOS DEL MENÚ POR CATEGORÍA (PRECIOS EN COLONES ₡)
+// 2. DATOS DEL MENÚ POR CATEGORÍA (INCLUYENDO SECCIÓN DE DESAYUNOS)
 const MENU_DATA = {
+  "Desayunos": [
+    { name: "Desayuno Típico Montañero", desc: "Gallo pinto tradicional con culantro, dos huevos al gusto, queso Turrialba frito, natilla artesanal, plátano maduro y tortillas palmeadas.", price: 4200 },
+    { name: "Pinto del Trapiche con Carne en Salsa", desc: "Gallo pinto recién salteado acompañado de lomito de res picado en salsa criolla, huevo frito, queso fresco y maduro.", price: 4950 },
+    { name: "Huevos Rancheros a la Leña", desc: "Dos huevos estrellados sobre tortillas de maíz cascado bañados en salsa ranchera de tomate asado, frijoles molidos, aguacate y natilla.", price: 4350 },
+    { name: "Chorreadas de Maíz Tierno con Natilla (2 Und.)", desc: "Tortillas dulces de maíz tierno molido al momento doradas al comal, acompañadas de queso Turrialba y natilla espesa.", price: 3450 },
+    { name: "Empanadas Arregladas de Maíz (2 Und.)", desc: "Empanadas crocantes rellenas de frijol arreglado o queso Turrialba, coronadas con repollo fino, salsa rosada y queso rallado.", price: 3250 },
+    { name: "Omelette Campesino de Turrialba y Olores", desc: "Tortilla esponjosa de tres huevos rellena de queso Turrialba, tomate maduro, cebolla morada, culantro y tostadas de pan casero.", price: 4100 },
+    { name: "Tamal Asado Dulce con Café Chorreado", desc: "Porción generosa de tamal asado tradicional de maíz y queso horneado, servido con taza de café chorreado de Tarrazú.", price: 3150 },
+    { name: "Tortillas Palmeadas con Queso y Natilla (3 Und.)", desc: "Tres tortillas gruesas de maíz cascado hechas a mano al comal con queso Turrialba derretido y natilla.", price: 2950 }
+  ],
   "Entradas": [
     { name: "Chifrijo Clásico de Don Marcos", desc: "Frijoles tiernos, arroz blanco, chicharrón crocante de panza, pico de gallo, aguacate Hass y tortillas.", price: 4490 },
     { name: "Patacones con Frijoles Molidos y Turrialba", desc: "Cinco monedas crocantes de plátano verde con frijol arreglado, queso Turrialba y natilla artesanal.", price: 3505 },
@@ -121,7 +131,7 @@ const btnPrev = document.getElementById("btn-prev-page");
 const btnNext = document.getElementById("btn-next-page");
 const pageCounter = document.getElementById("page-counter");
 
-const PAGE_NAMES = ["Portada", "Entradas", "Principales", "Acompañamientos", "Bebidas", "Postres"];
+const PAGE_NAMES = ["Portada", "Desayunos", "Entradas", "Principales", "Acompañamientos", "Bebidas", "Postres"];
 let currentPage = 0;
 
 function updateNotebookFlip() {
@@ -136,7 +146,11 @@ function updateNotebookFlip() {
   });
 
   ribbonTabs.forEach((tab) => {
-    tab.classList.toggle("active", Number(tab.dataset.page) === currentPage);
+    const isActive = Number(tab.dataset.page) === currentPage;
+    tab.classList.toggle("active", isActive);
+    if (isActive) {
+      tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   });
 
   btnPrev.disabled = currentPage === 0;
@@ -169,7 +183,7 @@ ribbonTabs.forEach((tab) => {
   });
 });
 
-// Soporte de gestos táctiles (Swipe izquierda / derecha en celular)
+// Gestos táctiles (Swipe izquierda / derecha)
 const stage = document.getElementById("notebook-stage");
 let touchStartX = 0;
 let touchStartY = 0;
@@ -183,12 +197,11 @@ stage.addEventListener("touchend", (e) => {
   const deltaX = e.changedTouches[0].screenX - touchStartX;
   const deltaY = e.changedTouches[0].screenY - touchStartY;
 
-  // Solo voltear hoja si el gesto horizontal es claro y mayor que el scroll vertical
   if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
     if (deltaX < 0) {
-      goNextPage(); // Deslizar a la izquierda avanza página
+      goNextPage();
     } else {
-      goPrevPage(); // Deslizar a la derecha retrocede página
+      goPrevPage();
     }
   }
 }, { passive: true });

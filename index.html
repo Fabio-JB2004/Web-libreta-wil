@@ -20,11 +20,12 @@
       </div>
       <nav class="ribbon-tabs" id="ribbon-tabs" aria-label="Páginas de la libreta">
         <button type="button" class="r-tab active" data-page="0">Portada</button>
-        <button type="button" class="r-tab tab-red" data-page="1">Entradas</button>
-        <button type="button" class="r-tab tab-blue" data-page="2">Principales</button>
-        <button type="button" class="r-tab tab-green" data-page="3">Acompañam.</button>
-        <button type="button" class="r-tab tab-amber" data-page="4">Bebidas</button>
-        <button type="button" class="r-tab tab-red" data-page="5">Postres</button>
+        <button type="button" class="r-tab" data-page="1">Desayunos</button>
+        <button type="button" class="r-tab" data-page="2">Entradas</button>
+        <button type="button" class="r-tab" data-page="3">Principales</button>
+        <button type="button" class="r-tab" data-page="4">Acompañam.</button>
+        <button type="button" class="r-tab" data-page="5">Bebidas</button>
+        <button type="button" class="r-tab" data-page="6">Postres</button>
       </nav>
     </header>
 
@@ -68,53 +69,63 @@
         </div>
       </article>
 
-      <!-- HOJA 1: ENTRADAS -->
+      <!-- HOJA 1: DESAYUNOS -->
       <article class="flip-sheet" data-sheet="1">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-amber"><h2>DESAYUNOS TÍPICOS</h2></div>
+          <div class="sheet-subhead"><span>DESAYUNO</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Desayunos"></div>
+          <div class="sheet-footer">Página 2 de 7 • Precios con IVA y Serv. incluidos</div>
+        </div>
+      </article>
+
+      <!-- HOJA 2: ENTRADAS -->
+      <article class="flip-sheet" data-sheet="2">
         <div class="sheet-face parchment-face">
           <div class="sheet-ribbon bg-red"><h2>ENTRADAS</h2></div>
           <div class="sheet-subhead"><span>PLATILLO</span><span>PRECIO</span></div>
           <div class="sheet-scroll" id="list-Entradas"></div>
-          <div class="sheet-footer">Página 2 de 6 • Precios con IVA y Serv. incluidos</div>
+          <div class="sheet-footer">Página 3 de 7 • Precios con IVA y Serv. incluidos</div>
         </div>
       </article>
 
-      <!-- HOJA 2: PLATOS PRINCIPALES -->
-      <article class="flip-sheet" data-sheet="2">
+      <!-- HOJA 3: PLATOS PRINCIPALES -->
+      <article class="flip-sheet" data-sheet="3">
         <div class="sheet-face parchment-face">
           <div class="sheet-ribbon bg-blue"><h2>PLATOS PRINCIPALES</h2></div>
           <div class="sheet-subhead"><span>PLATILLO</span><span>PRECIO</span></div>
           <div class="sheet-scroll" id="list-Platos Principales"></div>
-          <div class="sheet-footer">Página 3 de 6 • Precios con IVA y Serv. incluidos</div>
+          <div class="sheet-footer">Página 4 de 7 • Precios con IVA y Serv. incluidos</div>
         </div>
       </article>
 
-      <!-- HOJA 3: ACOMPAÑAMIENTOS -->
-      <article class="flip-sheet" data-sheet="3">
+      <!-- HOJA 4: ACOMPAÑAMIENTOS -->
+      <article class="flip-sheet" data-sheet="4">
         <div class="sheet-face parchment-face">
           <div class="sheet-ribbon bg-green"><h2>ACOMPAÑAMIENTOS</h2></div>
           <div class="sheet-subhead"><span>GUARNICIÓN</span><span>PRECIO</span></div>
           <div class="sheet-scroll" id="list-Acompañamientos"></div>
-          <div class="sheet-footer">Página 4 de 6 • Precios con IVA y Serv. incluidos</div>
+          <div class="sheet-footer">Página 5 de 7 • Precios con IVA y Serv. incluidos</div>
         </div>
       </article>
 
-      <!-- HOJA 4: BEBIDAS -->
-      <article class="flip-sheet" data-sheet="4">
+      <!-- HOJA 5: BEBIDAS -->
+      <article class="flip-sheet" data-sheet="5">
         <div class="sheet-face parchment-face">
           <div class="sheet-ribbon bg-amber"><h2>BEBIDAS Y CÓCTELES</h2></div>
           <div class="sheet-subhead"><span>BEBIDA</span><span>PRECIO</span></div>
           <div class="sheet-scroll" id="list-Bebidas"></div>
-          <div class="sheet-footer">Página 5 de 6 • Precios con IVA y Serv. incluidos</div>
+          <div class="sheet-footer">Página 6 de 7 • Precios con IVA y Serv. incluidos</div>
         </div>
       </article>
 
-      <!-- HOJA 5: POSTRES -->
-      <article class="flip-sheet" data-sheet="5">
+      <!-- HOJA 6: POSTRES -->
+      <article class="flip-sheet" data-sheet="6">
         <div class="sheet-face parchment-face">
           <div class="sheet-ribbon bg-red"><h2>POSTRES ARTESANALES</h2></div>
           <div class="sheet-subhead"><span>POSTRE</span><span>PRECIO</span></div>
           <div class="sheet-scroll" id="list-Postres"></div>
-          <div class="sheet-footer">Página 6 de 6 • ¡Gracias por su visita!</div>
+          <div class="sheet-footer">Página 7 de 7 • ¡Gracias por su visita!</div>
         </div>
       </article>
     </main>
@@ -122,7 +133,7 @@
     <!-- CONTROLES INFERIORES DE PASO DE HOJA -->
     <footer class="flip-controls-bar">
       <button type="button" id="btn-prev-page" class="flip-nav-btn" disabled>◀ Anterior</button>
-      <span id="page-counter" class="page-counter">Portada (1 / 6)</span>
+      <span id="page-counter" class="page-counter">Portada (1 / 7)</span>
       <button type="button" id="btn-next-page" class="flip-nav-btn">Siguiente ▶</button>
     </footer>
 
