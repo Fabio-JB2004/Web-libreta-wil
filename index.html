@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#24150E" />
+  <title>El Trapiche de Don Marcos — Libreta Menú Móvil y QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="mobile-app">
+    <!-- BARRA SUPERIOR CON MARCADORES DE PÁGINA DE LIBRETA -->
+    <header class="notebook-topbar">
+      <div class="topbar-row">
+        <span class="mini-brand">⚙ El Trapiche de Don Marcos</span>
+        <button type="button" id="btn-open-qr" class="qr-pill-btn">📱 QR Mesa</button>
+      </div>
+      <nav class="ribbon-tabs" id="ribbon-tabs" aria-label="Páginas de la libreta">
+        <button type="button" class="r-tab active" data-page="0">Portada</button>
+        <button type="button" class="r-tab tab-red" data-page="1">Entradas</button>
+        <button type="button" class="r-tab tab-blue" data-page="2">Principales</button>
+        <button type="button" class="r-tab tab-green" data-page="3">Acompañam.</button>
+        <button type="button" class="r-tab tab-amber" data-page="4">Bebidas</button>
+        <button type="button" class="r-tab tab-red" data-page="5">Postres</button>
+      </nav>
+    </header>
+
+    <!-- ESCENARIO 3D DE LA LIBRETA MÓVIL -->
+    <main class="notebook-stage" id="notebook-stage">
+      <div class="book-spine" aria-hidden="true"></div>
+
+      <!-- HOJA 0: PORTADA DEL RESTAURANTE -->
+      <article class="flip-sheet" data-sheet="0">
+        <div class="sheet-face cover-face">
+          <div class="carreta-strip" aria-hidden="true"></div>
+          <div class="cover-inner">
+            <span class="mini-tag">COCINA TÍPICA Y DE AUTOR</span>
+
+            <div class="logo-box-mobile">
+              <label for="logo-input" class="logo-frame" id="logo-dropzone">
+                <img src="img/logo.jpeg" alt="El Trapiche de Don Marcos" id="cover-logo-img" class="logo-img" />
+                <div class="logo-placeholder" id="logo-placeholder">
+                  <span class="ph-icon">🖼️</span>
+                  <strong>TOCA PARA SUBIR TU LOGO</strong>
+                  <small>o guarda <code>logo-trapiche.png</code></small>
+                </div>
+              </label>
+              <input type="file" id="logo-input" accept="image/*" hidden />
+              <button type="button" id="btn-edit-logo" class="text-link-btn" style="display: none;">Cambiar imagen</button>
+            </div>
+
+            <div class="brand-heading">
+              <span class="el-pill">EL</span>
+              <h1>Trapiche de Don Marcos</h1>
+              <p class="sub-brand">RESTAURANTE Y BAR</p>
+              <p class="motto">“Sabores de caña, leña y tradición”</p>
+            </div>
+
+            <button type="button" id="btn-start-flip" class="primary-cta">
+              Abrir Carta ➔
+            </button>
+            <span class="swipe-hint">👈 Desliza la hoja para pasar de página</span>
+          </div>
+          <div class="carreta-strip" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <!-- HOJA 1: ENTRADAS -->
+      <article class="flip-sheet" data-sheet="1">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-red"><h2>ENTRADAS</h2></div>
+          <div class="sheet-subhead"><span>PLATILLO</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Entradas"></div>
+          <div class="sheet-footer">Página 2 de 6 • Precios con IVA y Serv. incluidos</div>
+        </div>
+      </article>
+
+      <!-- HOJA 2: PLATOS PRINCIPALES -->
+      <article class="flip-sheet" data-sheet="2">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-blue"><h2>PLATOS PRINCIPALES</h2></div>
+          <div class="sheet-subhead"><span>PLATILLO</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Platos Principales"></div>
+          <div class="sheet-footer">Página 3 de 6 • Precios con IVA y Serv. incluidos</div>
+        </div>
+      </article>
+
+      <!-- HOJA 3: ACOMPAÑAMIENTOS -->
+      <article class="flip-sheet" data-sheet="3">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-green"><h2>ACOMPAÑAMIENTOS</h2></div>
+          <div class="sheet-subhead"><span>GUARNICIÓN</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Acompañamientos"></div>
+          <div class="sheet-footer">Página 4 de 6 • Precios con IVA y Serv. incluidos</div>
+        </div>
+      </article>
+
+      <!-- HOJA 4: BEBIDAS -->
+      <article class="flip-sheet" data-sheet="4">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-amber"><h2>BEBIDAS Y CÓCTELES</h2></div>
+          <div class="sheet-subhead"><span>BEBIDA</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Bebidas"></div>
+          <div class="sheet-footer">Página 5 de 6 • Precios con IVA y Serv. incluidos</div>
+        </div>
+      </article>
+
+      <!-- HOJA 5: POSTRES -->
+      <article class="flip-sheet" data-sheet="5">
+        <div class="sheet-face parchment-face">
+          <div class="sheet-ribbon bg-red"><h2>POSTRES ARTESANALES</h2></div>
+          <div class="sheet-subhead"><span>POSTRE</span><span>PRECIO</span></div>
+          <div class="sheet-scroll" id="list-Postres"></div>
+          <div class="sheet-footer">Página 6 de 6 • ¡Gracias por su visita!</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- CONTROLES INFERIORES DE PASO DE HOJA -->
+    <footer class="flip-controls-bar">
+      <button type="button" id="btn-prev-page" class="flip-nav-btn" disabled>◀ Anterior</button>
+      <span id="page-counter" class="page-counter">Portada (1 / 6)</span>
+      <button type="button" id="btn-next-page" class="flip-nav-btn">Siguiente ▶</button>
+    </footer>
+
+    <!-- MODAL DE CÓDIGO QR PARA MESAS -->
+    <div class="qr-modal-backdrop" id="qr-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <div class="qr-modal-card">
+        <button type="button" id="btn-close-qr" class="close-modal-btn" aria-label="Cerrar">✕</button>
+        <div class="qr-card-header">
+          <span class="el-pill">ESCANEA LA CARTA</span>
+          <h3 id="qr-title">El Trapiche de Don Marcos</h3>
+          <p>Restaurante y Bar • Libreta Digital</p>
+        </div>
+
+        <div class="qr-frame-box">
+          <img id="qr-image" alt="Código QR del Menú" width="210" height="210" />
+        </div>
+
+        <div class="qr-url-control">
+          <label for="qr-url-input">Enlace público de tu menú:</label>
+          <div class="url-input-row">
+            <input type="url" id="qr-url-input" placeholder="https://eltrapichedonmarcos.cr" />
+            <button type="button" id="btn-update-qr" class="mini-gold-btn">Actualizar</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-download-qr" class="primary-cta small-cta">
+          ⬇ Descargar QR para Imprimir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
